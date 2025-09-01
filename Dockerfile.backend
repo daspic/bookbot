@@ -1,0 +1,34 @@
+# Dockerfile.backend
+FROM python:3.12-slim
+
+# System deps (network tools, build tools just in case chroma wheel falls back)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential curl && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy only what we need to install deps first (better layer cache)
+COPY backend_app.py /app/
+COPY rag_ingest_and_search.py /app/
+COPY book_summaries.md /app/
+
+# Install Python deps (pin your versions as needed)
+RUN pip install --no-cache-dir \
+      chromadb==0.5.5 \
+      openai>=1.36.0 \
+      tiktoken>=0.7.0 \
+      python-dotenv \
+      requests \
+      fastapi \
+      "uvicorn[standard]" \
+      python-multipart
+
+# Create runtime dirs (mounted as volumes at run)
+RUN mkdir -p /app/data/chroma /app/images
+
+# Expose API port
+EXPOSE 8000
+
+# Start FastAPI
+CMD ["uvicorn", "backend_app:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]

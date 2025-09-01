@@ -1,0 +1,26 @@
+# --- Secrets
+.env
+
+# --- Python env & cache
+.venv/
+.venv311/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Frontend deps & build
+bookbot-ui/node_modules/
+bookbot-ui/dist/
+
+# --- Generated data
+data/chroma/
+images/
+
+# keep empty folders if you want structure
+!images/.gitkeep
+
+# --- Editors/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

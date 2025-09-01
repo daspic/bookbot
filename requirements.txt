@@ -1,0 +1,5 @@
+chromadb==0.5.5
+openai>=1.36.0
+tiktoken>=0.7.0
+markdown-it-py>=3.0.0
+python-dotenv>=1.0.1
